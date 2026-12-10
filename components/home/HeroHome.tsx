@@ -1,6 +1,6 @@
 "use client";
 
-export default function HeroHome() {
+export default function HeroHome({ tahunPelaksanaan }: { tahunPelaksanaan: string }) {
   return (
     /* PERBAIKAN TOTAL SINKRONISASI MOBILE: 
        - Di HP (default): Diubah dari pt-32 menjadi pt-40 (160px) agar badge teratas lolos sempurna dari jeratan navbar sticky.
@@ -31,7 +31,7 @@ export default function HeroHome() {
         <div className="pt-2 w-full">
           <div className="inline-block transition-transform duration-500 ease-out hover:scale-105 cursor-pointer">
             <h1 className="font-heading text-5xl md:text-8xl font-extrabold leading-none tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#F27405] via-[#e06600] to-[#A6691F]">
-              TONGSIS 2026
+              TONGSIS {tahunPelaksanaan}
             </h1>
           </div>
           
@@ -43,7 +43,7 @@ export default function HeroHome() {
 
         {/* Description */}
         <p className="pt-2 text-[#0D0D0D] max-w-2xl text-sm md:text-lg leading-relaxed font-sans font-medium px-2 md:px-0">
-          Riset adalah proses memahami persoalan, mengembangkan ide, dan menciptakan solusi. Melalui TONGSIS 2026, kamu akan mengenal lebih dekat <span className="font-extrabold text-[#F27405]">UKM-F RISET FISIB UTM</span> sebagai ruang belajar, berdiskusi, dan berkarya bersama.
+          Riset adalah proses memahami persoalan, mengembangkan ide, dan menciptakan solusi. Melalui TONGSIS {tahunPelaksanaan}, kamu akan mengenal lebih dekat <span className="font-extrabold text-[#F27405]">UKM-F RISET FISIB UTM</span> sebagai ruang belajar, berdiskusi, dan berkarya bersama.
         </p>
 
         {/* Scroll/Divider Indicator */}

@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -25,24 +24,24 @@
   --color-accent-to: var(--accent-to);
   
   /* Daftarkan font ke utilitas Tailwind v4 */
-  --font-sans: 'Inter', sans-serif;
-  --font-heading: 'Space Grotesk', sans-serif;
+  --font-sans: var(--public-font-body, 'Inter', sans-serif);
+  --font-heading: var(--public-font-heading, 'Space Grotesk', sans-serif);
 }
 
 /* ==========================================
    PERBAIKAN MUTLAK: HANYA KUNCI FONT & WARNA UTAMA BODY
    ========================================== */
-body {
+.public-shell {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: 'Inter', sans-serif !important;
+  font-family: var(--public-font-body, 'Inter', sans-serif) !important;
 }
 
 /* Kunci font tanpa merusak warna, background-color, atau gradasi elemen */
-p, a, span, li, button, input, textarea {
-  font-family: 'Inter', sans-serif !important;
+.public-shell :is(p, a, span, li, button, input, textarea) {
+  font-family: var(--public-font-body, 'Inter', sans-serif) !important;
 }
 
-h1, h2, h3, h4, h5, h6, .font-heading {
-  font-family: 'Space Grotesk', sans-serif !important;
+.public-shell :is(h1, h2, h3, h4, h5, h6, .font-heading) {
+  font-family: var(--public-font-heading, 'Space Grotesk', sans-serif) !important;
 }

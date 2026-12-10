@@ -1,9 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { client } from "../src/sanity/client"; // Pastikan path client sanity kamu benar
 
 // Interface data Sanity
 interface NavbarData {
@@ -36,27 +35,10 @@ const pageLinks = [
   { name: "Diklat TONGSIS", href: "/diklat" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ sanityData }: { sanityData: NavbarData }) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   
-  // State untuk menampung data dari Sanity secara dinamis
-  const [sanityData, setSanityData] = useState<NavbarData | null>(null);
-
-  // Ambil data Sanity saat Navbar di-render pertama kali
-  useEffect(() => {
-    async function fetchNavData() {
-      try {
-        const query = `*[_type == "siteSettings"][0]{ tahunPelaksanaan, linkOprec, linkDiklat }`;
-        const data = await client.fetch(query);
-        if (data) setSanityData(data);
-      } catch (error) {
-        console.error("Gagal mengambil data navbar dari Sanity:", error);
-      }
-    }
-    fetchNavData();
-  }, []);
-
   const isOprec = pathname === "/open-recruitment";
   const isDiklat = pathname === "/diklat";
 

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
-for (const route of ["app/page.tsx", "app/open-recruitment/page.tsx", "app/diklat/page.tsx", "app/admin/[[...tool]]/page.tsx"]) {
+for (const route of ["app/(public)/page.tsx", "app/(public)/open-recruitment/page.tsx", "app/(public)/diklat/page.tsx", "app/admin/[[...tool]]/page.tsx"]) {
   test(`route exists: ${route}`, () => assert.ok(existsSync(new URL(`../${route}`, import.meta.url))));
 }
 test("central registration fields exist", () => {

@@ -2,10 +2,10 @@
 
 import { useState, useEffect } from "react";
 import { client } from "../../src/sanity/client"; // Jalur relatif andalanmu
-import imageUrlBuilder from "@sanity/image-url";
+import { createImageUrlBuilder } from "@sanity/image-url";
 
 // Solusi aman: menanam builder image url mandiri langsung di dalam komponen
-const builder = imageUrlBuilder(client);
+const builder = createImageUrlBuilder(client);
 function urlFor(source: Parameters<typeof builder.image>[0]) {
   return builder.image(source);
 }

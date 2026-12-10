@@ -3,10 +3,10 @@
 import { useState, useEffect } from "react";
 import { client } from "../../src/sanity/client"; // Jalur relatif andalanmu
 import Image from "next/image";
-import imageUrlBuilder from "@sanity/image-url"; // Library builder bawaan dari node_modules
+import { createImageUrlBuilder } from "@sanity/image-url"; // Library builder bawaan dari node_modules
 
 // Solusi Mutlak: Membuat fungsi urlFor mandiri di dalam komponen agar anti-eror linting/path
-const builder = imageUrlBuilder(client);
+const builder = createImageUrlBuilder(client);
 function urlFor(source: Parameters<typeof builder.image>[0]) {
   return builder.image(source);
 }

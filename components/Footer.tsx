@@ -1,8 +1,5 @@
-"use client";
 
-import { useState, useEffect } from "react";
 import Image from "next/image";
-import { client } from "../src/sanity/client"; // Jalur relatif akurat sesuai struktur foldermu
 import {
   FaInstagram,
   FaTiktok,
@@ -21,25 +18,7 @@ const socialLinks = [
   { icon: FaLinkedin, href: "https://www.linkedin.com/company/ukmfriset" },
 ];
 
-export default function Footer() {
-  const [tahunPelaksanaan, setTahunPelaksanaan] = useState<string>("2026");
-
-  // Ambil data tahun pelaksanaan dari Sanity secara real-time
-  useEffect(() => {
-    async function fetchTahun() {
-      try {
-        const query = `*[_type == "siteSettings"][0]{ tahunPelaksanaan }`;
-        const data = await client.fetch(query);
-        if (data?.tahunPelaksanaan) {
-          setTahunPelaksanaan(data.tahunPelaksanaan);
-        }
-      } catch (error) {
-        console.error("Gagal mengambil data tahun untuk footer:", error);
-      }
-    }
-    fetchTahun();
-  }, []);
-
+export default function Footer({ tahunPelaksanaan }: { tahunPelaksanaan: string }) {
   return (
     <footer className="relative border-t border-gray-100 bg-white px-6 pt-20 pb-10 overflow-hidden">
       

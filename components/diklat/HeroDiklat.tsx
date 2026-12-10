@@ -1,5 +1,7 @@
 "use client";
 
+import { registrationUrl } from "@/lib/site-settings.mjs";
+
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { client } from "@/src/sanity/client"; // Jalur absolut root alias andalanmu
@@ -28,7 +30,7 @@ export default function HeroDiklat() {
 
   // SYSTEM FALLBACK: Jika di Sanity masih kosong, otomatis pakai data default bawaanmu
   const tahunTampil = sanityData?.tahunPelaksanaan || "2026";
-  const ctaHref = sanityData?.linkDiklat || "#";
+  const ctaHref = registrationUrl(sanityData?.linkDiklat) || "#daftar-tongsis";
   const isExternalCta = ctaHref.startsWith("http");
 
   return (

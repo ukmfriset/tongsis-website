@@ -1,5 +1,7 @@
 "use client";
 
+import { registrationUrl } from "@/lib/site-settings.mjs";
+
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { client } from "../../src/sanity/client"; // Jalur relatif andalanmu
@@ -50,7 +52,7 @@ export default function CTADiklat() {
         if (data) {
           setCta({
             // Memetakan link pendaftaran langsung mengikuti kendali utama di Navbar/Hero
-            linkPendaftaran: data.settings?.linkDiklat || defaultCTA.linkPendaftaran,
+            linkPendaftaran: registrationUrl(data.settings?.linkDiklat) || defaultCTA.linkPendaftaran,
             cp1_nama: data.contacts?.cp1_nama || defaultCTA.cp1_nama,
             cp1_nomor: data.contacts?.cp1_nomor || defaultCTA.cp1_nomor,
             cp1_link: data.contacts?.cp1_link || defaultCTA.cp1_link,
@@ -88,6 +90,7 @@ export default function CTADiklat() {
           </p>
 
           <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+            {cta.linkPendaftaran !== "#" ? (
             <Link
               href={cta.linkPendaftaran}
               target={isExternalCta ? "_blank" : undefined}
@@ -96,6 +99,9 @@ export default function CTADiklat() {
             >
               Daftar TONGSIS Sekarang →
             </Link>
+            ) : (
+              <span aria-disabled="true" className="rounded-full bg-white/80 px-10 py-4 text-sm font-bold text-gray-700">Pendaftaran belum tersedia</span>
+            )}
             <Link
               href="/open-recruitment"
               className="rounded-full border-2 border-white/30 px-10 py-4 text-sm font-extrabold text-white transition-all hover:bg-white/10"

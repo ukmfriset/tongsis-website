@@ -1,5 +1,7 @@
 "use client";
 
+import { registrationUrl } from "@/lib/site-settings.mjs";
+
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { client } from "../../src/sanity/client"; // Jalur relatif akurat andalanmu
@@ -35,7 +37,7 @@ export default function CTAOprec() {
         
         if (data) {
           // Sinkronisasi link daftar mengikuti pusat kendali navbar/hero global
-          if (data.settings?.linkOprec) setLinkDaftar(data.settings.linkOprec);
+          setLinkDaftar(registrationUrl(data.settings?.linkOprec) || "#");
           
           // Sinkronisasi data CP dari dokumen ctaoprec
           if (data.cta?.contactPersons && data.cta.contactPersons.length > 0) {
@@ -64,6 +66,7 @@ export default function CTAOprec() {
           </p>
 
           <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+            {linkDaftar !== "#" ? (
             <Link 
               href={linkDaftar}
               target={isExternalCta ? "_blank" : undefined}
@@ -72,6 +75,9 @@ export default function CTAOprec() {
             >
               Daftar Sekarang →
             </Link>
+            ) : (
+              <span aria-disabled="true" className="rounded-full bg-white/80 px-10 py-4 text-sm font-bold text-gray-700">Pendaftaran belum tersedia</span>
+            )}
             <a 
               href="https://www.ukmfriset.or.id" 
               target="_blank" 
