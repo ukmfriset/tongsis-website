@@ -2,18 +2,19 @@
 
 import { useState, useEffect } from "react";
 import { client } from "../../src/sanity/client"; // Jalur relatif andalanmu
+import Image from "next/image";
 import imageUrlBuilder from "@sanity/image-url"; // Library builder bawaan dari node_modules
 
 // Solusi Mutlak: Membuat fungsi urlFor mandiri di dalam komponen agar anti-eror linting/path
 const builder = imageUrlBuilder(client);
-function urlFor(source: any) {
+function urlFor(source: Parameters<typeof builder.image>[0]) {
   return builder.image(source);
 }
 
 interface GalleryItem {
   label: string;
   aksen: "orange" | "brown";
-  gambar?: any; // Referensi gambar dari Sanity cloud
+  gambar?: Parameters<typeof builder.image>[0]; // Referensi gambar dari Sanity cloud
   warna?: string; // Fallback gradasi lokal
 }
 
@@ -84,7 +85,9 @@ export default function GalleryDiklat() {
               >
                 {/* JIKA FOTO DI UPLOAD, MUNCULKAN GAMBARNYA. JIKA BELUM, MUNCULKAN GRADASI ESTETIK */}
                 {item.gambar ? (
-                  <img
+                  <Image
+                    fill
+                    sizes="(max-width: 767px) 50vw, (max-width: 1024px) 33vw, 320px"
                     src={urlFor(item.gambar).url()}
                     alt={item.label}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"

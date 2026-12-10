@@ -98,7 +98,7 @@ export default function TestimonialDiklat() {
                     </div>
                     
                     <div className="text-center">
-                      <span className="text-5xl text-gray-200 font-serif leading-none block h-5">"</span>
+                      <span className="text-5xl text-gray-200 font-serif leading-none block h-5">&quot;</span>
                       <p className="mt-4 text-gray-600 text-sm leading-relaxed italic font-medium min-h-[9rem]">{item.quote}</p>
                     </div>
                   </div>

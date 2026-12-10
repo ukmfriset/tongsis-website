@@ -92,7 +92,7 @@ export default function TestimonialOprec() {
                     
                     {/* Isi Testimoni */}
                     <div className="text-center">
-                      <span className="text-5xl text-gray-200 font-serif leading-none block h-5">"</span>
+                      <span className="text-5xl text-gray-200 font-serif leading-none block h-5">&quot;</span>
                       <p className="mt-4 text-gray-600 text-sm leading-relaxed italic min-h-[11rem] md:min-h-[13rem]">
                         {item.quote}
                       </p>

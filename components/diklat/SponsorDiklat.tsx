@@ -6,13 +6,13 @@ import imageUrlBuilder from "@sanity/image-url";
 
 // Solusi aman: menanam builder image url mandiri langsung di dalam komponen
 const builder = imageUrlBuilder(client);
-function urlFor(source: any) {
+function urlFor(source: Parameters<typeof builder.image>[0]) {
   return builder.image(source);
 }
 
 interface SponsorItem {
   nama: string;
-  logo?: any;
+  logo?: Parameters<typeof builder.image>[0];
   linkKerjasama?: string;
 }
 
@@ -85,9 +85,11 @@ export default function SponsorDiklat() {
 
                 {/* LOGIKA MERENDER LOGO ATAU TEKS */}
                 {item.logo ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- Sponsor logos retain their intrinsic aspect ratio until dimensions are available.
                   <img
                     src={urlFor(item.logo).url()}
                     alt={item.nama}
+                    loading="lazy"
                     className="max-h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105 relative z-10 filter grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100"
                   />
                 ) : (
