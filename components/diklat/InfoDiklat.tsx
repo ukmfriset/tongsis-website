@@ -1,5 +1,8 @@
 "use client";
 
+import { FiCheck, FiClock, FiCreditCard, FiInfo, FiMapPin } from "react-icons/fi";
+
+
 import { useState, useEffect } from "react";
 import { client } from "../../src/sanity/client"; // Jalur relatif andalanmu
 
@@ -56,7 +59,7 @@ export default function InfoDiklat() {
       try {
         const query = `*[_type == "infodiklat"]{ icon, judul, warna, items }`;
         const data = await client.fetch(query);
-        
+
         if (data && data.length > 0) {
           setInfo(data);
         }
@@ -68,15 +71,15 @@ export default function InfoDiklat() {
   }, []);
 
   return (
-    <section className="py-24 px-4 bg-[#F2F2F2]">
+    <section className="py-16 md:py-20 px-4 bg-[#F3E9DE]">
       <div className="mx-auto max-w-5xl">
 
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <span className="text-xs font-bold tracking-[0.2em] text-[#F27405] uppercase">
+        <div className="editorial-section-heading text-center mb-16">
+          <span className="text-xs font-bold tracking-[0.2em] text-[#3D6045] uppercase">
             Info Penting
           </span>
-          <h2 className="mt-4 text-4xl md:text-5xl font-extrabold text-[#0D0D0D] tracking-tight">
+          <h2 className="mt-4 text-3xl md:text-5xl font-bold text-[#0D3039] tracking-tight">
             Informasi Pelaksanaan
           </h2>
           <p className="mt-6 text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed font-medium">
@@ -88,40 +91,42 @@ export default function InfoDiklat() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {info.map((item) => {
             const isOrange = item.warna === "orange";
+            const key = `${item.judul} ${item.icon}`.toLowerCase();
+            const Icon = /bayar|biaya|harga|💰/.test(key) ? FiCreditCard : /waktu|jam|tanggal|🕐/.test(key) ? FiClock : /lokasi|tempat|📍/.test(key) ? FiMapPin : FiInfo;
 
             return (
-              <div 
-                key={item.judul} 
-                className={`group relative overflow-hidden bg-white rounded-[2rem] border p-8 transition-all duration-300 hover:-translate-y-2
-                  ${isOrange 
-                    ? "border-gray-100 hover:border-[#F27405]/30 hover:shadow-[0_20px_50px_-15px_rgba(242,116,5,0.12)]" 
-                    : "border-gray-100 hover:border-[#A6691F]/30 hover:shadow-[0_20px_50px_-15px_rgba(166,105,31,0.12)]"
+              <div
+                key={item.judul}
+                className={`editorial-info-card group relative overflow-hidden bg-white rounded-[2rem] border p-8 transition-all duration-300 hover:-translate-y-1
+                  ${isOrange
+                    ? "border-gray-100 hover:border-[#3D6045]/30 hover:shadow-[0_20px_50px_-15px_rgba(13,48,57,0.12)]"
+                    : "border-gray-100 hover:border-[#0D3039]/30 hover:shadow-[0_20px_50px_-15px_rgba(13,48,57,0.12)]"
                   }`}
               >
                 {/* Overlay Transparan saat Hover */}
-                <div className={`absolute inset-0 opacity-0 group-hover:opacity-[0.015] transition-opacity duration-300 ${isOrange ? "bg-[#F27405]" : "bg-[#A6691F]"}`}></div>
+                <div className={`absolute inset-0 opacity-0 group-hover:opacity-[0.015] transition-opacity duration-300 ${isOrange ? "bg-[#3D6045]" : "bg-[#0D3039]"}`}></div>
 
                 {/* Header Kartu: Ikon & Judul */}
                 <div className="relative z-10 flex items-center gap-4 mb-8">
                   <div className={`w-12 h-12 rounded-2xl border-2 bg-transparent flex items-center justify-center text-2xl transition-all duration-300
-                    ${isOrange 
-                      ? "border-[#F27405]/20 text-[#F27405] group-hover:border-[#F27405] group-hover:bg-[#F27405]/5" 
-                      : "border-[#A6691F]/20 text-[#A6691F] group-hover:border-[#A6691F] group-hover:bg-[#A6691F]/5"
+                    ${isOrange
+                      ? "border-[#3D6045]/20 text-[#3D6045] group-hover:border-[#3D6045] group-hover:bg-[#3D6045]/5"
+                      : "border-[#0D3039]/20 text-[#0D3039] group-hover:border-[#0D3039] group-hover:bg-[#0D3039]/5"
                     }`}
                   >
-                    {item.icon}
+                    <Icon aria-hidden="true" className="editorial-icon" />
                   </div>
-                  <h3 className="font-extrabold text-[#0D0D0D] text-lg">{item.judul}</h3>
+                  <h3 className="font-extrabold text-[#0D3039] text-lg">{item.judul}</h3>
                 </div>
-                
+
                 {/* Daftar Item Info */}
                 <div className="relative z-10 flex flex-col gap-4">
                   {item.items && item.items.map((text, i) => (
                     <div key={i} className="flex items-start gap-3">
                       <span className={`mt-1.5 text-[10px] transition-colors duration-300
-                        ${isOrange ? "text-[#F27405]" : "text-[#A6691F]"}`}
+                        ${isOrange ? "text-[#3D6045]" : "text-[#0D3039]"}`}
                       >
-                        ●
+                        <FiCheck aria-hidden="true" className="editorial-icon" />
                       </span>
                       <p className="text-sm text-gray-500 leading-relaxed font-semibold">{text}</p>
                     </div>

@@ -1,5 +1,8 @@
 "use client";
 
+import { FiArrowRight, FiLock } from "react-icons/fi";
+
+
 import { useState, useEffect } from "react";
 import { client } from "../../src/sanity/client"; // Jalur relatif akurat andalanmu
 
@@ -28,7 +31,7 @@ export default function AnnouncementOprec() {
         // Ambil data dokumen pertama bertipe 'announcement'
         const query = `*[_type == "announcement"][0]{ status, linkPengumuman }`;
         const data = await client.fetch(query);
-        
+
         if (data) {
           if (data.status) setCurrentStatus(data.status as OprecStatus);
           if (data.linkPengumuman) setExternalLink(data.linkPengumuman);
@@ -53,14 +56,14 @@ export default function AnnouncementOprec() {
     },
     open: {
       badge: "Sudah Diumumkan",
-      badgeStyle: "border-[#F27405]/30 text-[#F27405]",
-      btnStyle: "bg-gradient-to-r from-[#F27405] to-[#A6691F] text-white shadow-lg shadow-[#F27405]/20 hover:scale-105 active:scale-95",
+      badgeStyle: "border-[#3D6045]/30 text-[#3D6045]",
+      btnStyle: "bg-gradient-to-r from-[#3D6045] to-[#294735] text-white shadow-lg shadow-[#3D6045]/20 hover:scale-105 active:scale-95",
       btnLabel: "Lihat Pengumuman",
       // Menggunakan link dinamis dari Sanity, fallback ke link asal jika kosong
       link: externalLink || "https://bit.ly/pengumuman-oprec-riset",
       info: "Pengumuman sudah tersedia! Klik tombol di bawah untuk melihat daftar calon anggota baru yang diterima.",
-      borderStyle: "border-[#F27405]/10",
-      hoverShadow: "hover:border-[#F27405]/30 hover:shadow-xl hover:shadow-[#F27405]/12",
+      borderStyle: "border-[#3D6045]/10",
+      hoverShadow: "hover:border-[#3D6045]/30 hover:shadow-xl hover:shadow-[#3D6045]/12",
     },
     passed: {
       badge: "Sudah Selesai",
@@ -77,21 +80,21 @@ export default function AnnouncementOprec() {
   const config = statusConfig[currentStatus];
 
   return (
-    <section className="py-24 px-4 bg-[#F2F2F2]">
+    <section className="py-16 md:py-20 px-4 bg-[#F3E9DE]">
       <div className="mx-auto max-w-2xl text-center">
-        <span className="text-xs font-bold tracking-[0.2em] text-[#F27405] uppercase">
+        <span className="text-xs font-bold tracking-[0.2em] text-[#3D6045] uppercase">
           Hasil Seleksi
         </span>
-        <h2 className="mt-4 text-4xl md:text-5xl font-extrabold text-[#0D0D0D] tracking-tight">
+        <h2 className="mt-4 text-3xl md:text-5xl font-bold text-[#0D3039] tracking-tight">
           Pengumuman Peserta Diterima
         </h2>
 
         {/* Card Announcement */}
-        <div className={`mt-12 bg-white rounded-[2rem] border-2 p-10 transition-all duration-500 ${config.borderStyle} ${config.hoverShadow}`}>
-          
+        <div className={`editorial-announcement mt-12 bg-white rounded-[2rem] border-2 p-10 transition-all duration-500 ${config.borderStyle} ${config.hoverShadow}`}>
+
           {/* Badge Status Minimalis (Outline-Only) */}
           <span className={`inline-flex items-center gap-2 text-xs font-extrabold border bg-transparent px-4 py-1.5 rounded-full mb-8 uppercase tracking-widest ${config.badgeStyle}`}>
-            <span className={`h-2 w-2 rounded-full ${currentStatus === "open" ? "bg-[#F27405] animate-pulse" : "bg-gray-400"}`}></span>
+            <span className={`h-2 w-2 rounded-full ${currentStatus === "open" ? "bg-[#3D6045] animate-pulse" : "bg-gray-400"}`}></span>
             {config.badge}
           </span>
 
@@ -108,14 +111,14 @@ export default function AnnouncementOprec() {
                 rel="noopener noreferrer"
                 className={`inline-flex items-center gap-2 rounded-full px-10 py-4 text-sm font-extrabold transition-all duration-300 ${config.btnStyle}`}
               >
-                {config.btnLabel} <span>→</span>
+                {config.btnLabel} <span><FiArrowRight aria-hidden="true" className="editorial-icon" /></span>
               </a>
             ) : (
               <button
                 disabled
                 className={`inline-flex items-center gap-2 rounded-full px-10 py-4 text-sm font-extrabold transition-all duration-300 ${config.btnStyle}`}
               >
-                🔒 {config.btnLabel}
+                <FiLock aria-hidden="true" className="editorial-icon" /> {config.btnLabel}
               </button>
             )}
           </div>

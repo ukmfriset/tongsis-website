@@ -1,3 +1,7 @@
+import { pageMetadata } from "@/lib/seo.mjs";
+import PageIdentity from "@/components/PageIdentity";
+import { getRisetContent } from "@/lib/riset-content";
+import { getPublicSettings } from "@/lib/public-settings";
 import HeroOprec from "@/components/open-recruitment/HeroOprec"
 import AboutOprec from "@/components/open-recruitment/AboutOprec"
 import WhyJoinOprec from "@/components/open-recruitment/WhyJoinOprec"
@@ -10,22 +14,29 @@ import AnnouncementOprec from "@/components/open-recruitment/AnnouncementOprec"
 import RequirementsOprec from "@/components/open-recruitment/RequirementsOprec"
 import CTAOprec from "@/components/open-recruitment/CTAOprec"
 
-export default function OpenRecruitmentPage() {
+export async function generateMetadata() {
+  const { tahunPelaksanaan } = await getPublicSettings();
+  return pageMetadata("/open-recruitment", tahunPelaksanaan);
+}
+
+export default async function OpenRecruitmentPage() {
+  const [{ tahunPelaksanaan }, shared] = await Promise.all([getPublicSettings(), getRisetContent()]);
   return (
-    <main className="bg-white">
+    <main className="editorial-program">
+      <PageIdentity path="/open-recruitment" year={tahunPelaksanaan} />
       <HeroOprec />
 
-      <section id="tentang">
+      <section>
         <AboutOprec />
       </section>
 
       <WhyJoinOprec />
 
       <section id="prestasi">
-        <AchievementsOprec />
+        <AchievementsOprec achievements={shared?.achievements ?? null} />
       </section>
 
-      <WorksOprec />
+      <WorksOprec works={shared?.works ?? null} />
 
       <section id="testimoni">
         <TestimonialOprec />
@@ -38,7 +49,7 @@ export default function OpenRecruitmentPage() {
       </section>
 
       <section id="timeline">
-        <TimelineOprec />
+        <TimelineOprec tahunPelaksanaan={tahunPelaksanaan} />
       </section>
 
       <AnnouncementOprec />

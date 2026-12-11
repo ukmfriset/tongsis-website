@@ -1,5 +1,10 @@
 "use client";
 
+import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
+
+
+import { registrationUrl } from "@/lib/site-settings.mjs";
+
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { client } from "../../src/sanity/client"; // Jalur relatif andalanmu
@@ -44,13 +49,13 @@ export default function CTADiklat() {
             cp2_link
           }
         }`;
-        
+
         const data = await client.fetch(query);
-        
+
         if (data) {
           setCta({
             // Memetakan link pendaftaran langsung mengikuti kendali utama di Navbar/Hero
-            linkPendaftaran: data.settings?.linkDiklat || defaultCTA.linkPendaftaran,
+            linkPendaftaran: registrationUrl(data.settings?.linkDiklat) || defaultCTA.linkPendaftaran,
             cp1_nama: data.contacts?.cp1_nama || defaultCTA.cp1_nama,
             cp1_nomor: data.contacts?.cp1_nomor || defaultCTA.cp1_nomor,
             cp1_link: data.contacts?.cp1_link || defaultCTA.cp1_link,
@@ -75,12 +80,12 @@ export default function CTADiklat() {
   const isExternalCta = cta.linkPendaftaran.startsWith("http");
 
   return (
-    <section className="py-24 px-4 bg-[#F2F2F2]">
+    <section className="editorial-program-cta py-16 md:py-20 px-4 bg-[#F3E9DE]">
       <div className="mx-auto max-w-5xl">
-        
+
         {/* Main CTA Box - Gradasi Orange FISIB ke Cokelat Emas Riset */}
-        <div className="rounded-[2rem] bg-gradient-to-br from-[#F27405] to-[#A6691F] p-12 md:p-16 text-center shadow-2xl shadow-[#F27405]/15">
-          <h2 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
+        <div className="rounded-[2rem] bg-gradient-to-br from-[#3D6045] to-[#294735] p-6 sm:p-12 md:p-16 text-center shadow-2xl shadow-[#3D6045]/15">
+          <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight leading-tight">
             Siap Melanjutkan Perjalananmu?
           </h2>
           <p className="mt-6 text-white/90 max-w-xl mx-auto text-lg leading-relaxed font-medium">
@@ -88,29 +93,33 @@ export default function CTADiklat() {
           </p>
 
           <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+            {cta.linkPendaftaran !== "#" ? (
             <Link
               href={cta.linkPendaftaran}
               target={isExternalCta ? "_blank" : undefined}
               rel={isExternalCta ? "noopener noreferrer" : undefined}
-              className="rounded-full bg-white px-10 py-4 text-sm font-extrabold text-[#F27405] transition-all hover:scale-105 hover:shadow-lg hover:shadow-black/10"
+              className="rounded-full bg-white px-6 py-4 text-sm font-extrabold text-[#3D6045] transition-all hover:scale-105 hover:shadow-lg hover:shadow-black/10"
             >
-              Daftar TONGSIS Sekarang →
+              Daftar TONGSIS Sekarang <FiArrowRight aria-hidden="true" className="editorial-icon" />
             </Link>
+            ) : (
+              <span aria-disabled="true" className="rounded-full bg-white/80 px-6 py-4 text-sm font-bold text-gray-700">Pendaftaran belum tersedia</span>
+            )}
             <Link
               href="/open-recruitment"
-              className="rounded-full border-2 border-white/30 px-10 py-4 text-sm font-extrabold text-white transition-all hover:bg-white/10"
+              className="rounded-full border-2 border-white/30 px-6 py-4 text-sm font-extrabold text-white transition-all hover:bg-white/10"
             >
-              ← Kembali ke Halaman Open Recruitment
+              <FiArrowLeft aria-hidden="true" className="editorial-icon" /> Kembali ke Halaman Open Recruitment
             </Link>
           </div>
         </div>
 
         {/* Contact Person Box - Gaya Minimalis Outline-Only */}
-        <div className="mt-8 bg-white rounded-[2rem] border border-gray-100 p-8 shadow-sm text-center">
+        <div className="mt-8 editorial-contact bg-white rounded-[2rem] border border-gray-100 p-8 shadow-sm text-center">
           <p className="text-gray-500 text-xs font-bold mb-6 uppercase tracking-widest">
             Ada Pertanyaan? Hubungi narahubung resmi kami:
           </p>
-          
+
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             {contactPersons.map((cp, idx) => (
               <a
@@ -119,14 +128,14 @@ export default function CTADiklat() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`group flex flex-col items-center gap-1 p-4 rounded-2xl border border-gray-100 bg-transparent transition-all min-w-[12rem]
-                  ${cp.warna === "orange" 
-                    ? "hover:border-[#F27405] hover:bg-[#F27405]/5" 
-                    : "hover:border-[#A6691F] hover:bg-[#A6691F]/5"
+                  ${cp.warna === "orange"
+                    ? "hover:border-[#3D6045] hover:bg-[#3D6045]/5"
+                    : "hover:border-[#0D3039] hover:bg-[#0D3039]/5"
                   }`}
               >
-                <span className="font-extrabold text-[#0D0D0D] transition-colors">{cp.nama}</span>
+                <span className="font-extrabold text-[#0D3039] transition-colors">{cp.nama}</span>
                 <span className={`text-xs text-gray-500 font-bold transition-colors
-                  ${cp.warna === "orange" ? "group-hover:text-[#F27405]" : "group-hover:text-[#A6691F]"}`}
+                  ${cp.warna === "orange" ? "group-hover:text-[#3D6045]" : "group-hover:text-[#0D3039]"}`}
                 >
                   {cp.nomor}
                 </span>

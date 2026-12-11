@@ -1,5 +1,8 @@
 "use client";
 
+import { FiChevronUp } from "react-icons/fi";
+
+
 import { useEffect, useState } from "react";
 
 export default function BackToTop() {
@@ -33,23 +36,10 @@ export default function BackToTop() {
           onClick={scrollToTop}
           type="button"
           aria-label="Back to top"
-          className="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r from-[#F27405] to-[#A6691F] text-white shadow-lg shadow-[#F27405]/20 transition-all duration-300 hover:scale-110 hover:shadow-[#F27405]/40 animate-fade-in"
+          className="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r from-[#3D6045] to-[#0D3039] text-white shadow-lg shadow-[#3D6045]/20 transition-all duration-300 hover:scale-110 hover:shadow-[#3D6045]/40 animate-fade-in"
         >
           {/* Icon Panah Atas SVG Minimalis */}
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth={2.5}
-            stroke="currentColor"
-            className="w-5 h-5"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M4.5 15.75l7.5-7.5 7.5 7.5"
-            />
-          </svg>
+          <FiChevronUp aria-hidden="true" className="editorial-icon" />
         </button>
       )}
     </>

@@ -1,9 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { FiMenu, FiX } from "react-icons/fi";
+
+
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { client } from "../src/sanity/client"; // Pastikan path client sanity kamu benar
 
 // Interface data Sanity
 interface NavbarData {
@@ -36,27 +38,10 @@ const pageLinks = [
   { name: "Diklat TONGSIS", href: "/diklat" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ sanityData }: { sanityData: NavbarData }) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   
-  // State untuk menampung data dari Sanity secara dinamis
-  const [sanityData, setSanityData] = useState<NavbarData | null>(null);
-
-  // Ambil data Sanity saat Navbar di-render pertama kali
-  useEffect(() => {
-    async function fetchNavData() {
-      try {
-        const query = `*[_type == "siteSettings"][0]{ tahunPelaksanaan, linkOprec, linkDiklat }`;
-        const data = await client.fetch(query);
-        if (data) setSanityData(data);
-      } catch (error) {
-        console.error("Gagal mengambil data navbar dari Sanity:", error);
-      }
-    }
-    fetchNavData();
-  }, []);
-
   const isOprec = pathname === "/open-recruitment";
   const isDiklat = pathname === "/diklat";
 
@@ -73,28 +58,28 @@ export default function Navbar() {
     ? "Daftar Sekarang"
     : isDiklat
     ? "Daftar TONGSIS"
-    : "Pilih Jalurmu ↓";
+    : "Pilih Jalurmu";
 
   // SYSTEM FALLBACK: Pakai tahun dari Sanity, kalau kosong balik ke teks default "2026"
   const tahunTampil = sanityData?.tahunPelaksanaan || "2026";
   const isExternalCta = ctaHref.startsWith("http");
 
   return (
-    <nav className="w-full bg-white/90 backdrop-blur-md border-b border-gray-100 fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <nav className="w-full bg-[#F3E9DE]/95 backdrop-blur-md border-b border-gray-100 fixed top-0 left-0 right-0 z-50 transition-all duration-300">
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
 
         {/* Logo - Otomatis berubah kalau isi di Sanity diganti */}
         <Link href="/" className="flex items-center gap-1 select-none group" onClick={() => setIsOpen(false)}>
-          <span className="font-black text-lg text-[#0D0D0D] tracking-tight">
+          <span className="font-black text-lg text-[#0D3039] tracking-tight">
             TONGSIS
           </span>
-          <span className="font-black text-lg text-[#F27405] tracking-tight group-hover:text-[#A6691F] transition-colors duration-300">
+          <span className="font-black text-lg text-[#3D6045] tracking-tight group-hover:text-[#0D3039] transition-colors duration-300">
             {tahunTampil}
           </span>
         </Link>
 
         {/* DESKTOP NAV LINKS */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-8">
           {navLinks.map((item) => {
             const isPageActive = !item.href.startsWith("#") && pathname === item.href;
 
@@ -103,11 +88,11 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 className={`text-sm font-bold tracking-wide transition-colors duration-200 relative py-2
-                  ${isPageActive ? "text-[#F27405]" : "text-gray-500 hover:text-[#0D0D0D]"}`}
+                  ${isPageActive ? "text-[#3D6045]" : "text-gray-500 hover:text-[#0D3039]"}`}
               >
                 {item.name}
                 {isPageActive && (
-                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#F27405] rounded-full" />
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent-from rounded-full" />
                 )}
               </Link>
             );
@@ -115,12 +100,12 @@ export default function Navbar() {
         </div>
 
         {/* DESKTOP CTA BUTTON */}
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <Link
             href={ctaHref}
             target={isExternalCta ? "_blank" : undefined}
             rel={isExternalCta ? "noopener noreferrer" : undefined}
-            className="rounded-full bg-gradient-to-r from-[#F27405] to-[#A6691F] px-6 py-2.5 text-sm font-extrabold text-white transition-all hover:scale-105 shadow-md shadow-[#F27405]/10 hover:shadow-[#F27405]/20"
+            className="rounded-full bg-gradient-to-r from-[#3D6045] to-[#3D6045] px-6 py-2.5 text-sm font-extrabold text-white transition-all hover:scale-105 shadow-md shadow-[#3D6045]/10 hover:shadow-[#3D6045]/20"
           >
             {ctaLabel}
           </Link>
@@ -130,19 +115,21 @@ export default function Navbar() {
         <button
           onClick={() => setIsOpen(!isOpen)}
           type="button"
-          aria-label="Toggle menu"
-          className="flex md:hidden flex-col justify-center items-center w-8 h-8 gap-1.5 z-50 focus:outline-none"
+          aria-label="Menu navigasi"
+          aria-expanded={isOpen}
+          aria-controls="mobile-navigation"
+          className="flex lg:hidden flex-col justify-center items-center w-8 h-8 gap-1.5 z-50"
         >
-          <span className={`h-0.5 w-6 rounded-full bg-[#0D0D0D] transition-all duration-300 ease-in-out ${isOpen ? "rotate-45 translate-y-2" : ""}`} />
-          <span className={`h-0.5 w-6 rounded-full bg-[#0D0D0D] transition-all duration-300 ease-in-out ${isOpen ? "opacity-0" : ""}`} />
-          <span className={`h-0.5 w-6 rounded-full bg-[#0D0D0D] transition-all duration-300 ease-in-out ${isOpen ? "-rotate-45 -translate-y-2" : ""}`} />
+          {isOpen ? <FiX aria-hidden="true" size={24} /> : <FiMenu aria-hidden="true" size={24} />}
         </button>
 
       </div>
 
       {/* MOBILE DROPDOWN MENU PANEL */}
       <div
-        className={`md:hidden absolute top-16 left-0 right-0 bg-white border-b border-gray-100 shadow-xl transition-all duration-300 ease-in-out overflow-hidden ${
+        id="mobile-navigation"
+        inert={!isOpen}
+        className={`lg:hidden absolute top-16 left-0 right-0 bg-[#F3E9DE] border-b border-gray-100 shadow-xl transition-all duration-300 ease-in-out overflow-hidden ${
           isOpen ? "max-h-[400px] opacity-100 py-6" : "max-h-0 opacity-0 py-0"
         }`}
       >
@@ -156,7 +143,7 @@ export default function Navbar() {
                 href={item.href}
                 onClick={() => setIsOpen(false)}
                 className={`text-base font-extrabold tracking-wide py-2 border-b border-gray-50 transition-colors
-                  ${isPageActive ? "text-[#F27405]" : "text-gray-600 hover:text-[#0D0D0D]"}`}
+                  ${isPageActive ? "text-[#3D6045]" : "text-gray-600 hover:text-[#0D3039]"}`}
               >
                 {item.name}
               </Link>
@@ -170,7 +157,7 @@ export default function Navbar() {
               target={isExternalCta ? "_blank" : undefined}
               rel={isExternalCta ? "noopener noreferrer" : undefined}
               onClick={() => setIsOpen(false)}
-              className="block text-center rounded-full bg-gradient-to-r from-[#F27405] to-[#A6691F] py-3 text-sm font-extrabold text-white shadow-md shadow-[#F27405]/10"
+              className="block text-center rounded-full bg-gradient-to-r from-[#3D6045] to-[#3D6045] py-3 text-sm font-extrabold text-white shadow-md shadow-[#3D6045]/10"
             >
               {ctaLabel}
             </Link>
