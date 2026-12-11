@@ -1,5 +1,8 @@
 "use client";
 
+import { FiArrowRight, FiAward, FiBookOpen, FiChevronLeft, FiChevronRight, FiGlobe, FiStar } from "react-icons/fi";
+
+
 import { useState, useEffect, useRef } from "react";
 import { client } from "../../src/sanity/client"; // Jalur relatif akurat andalanmu
 
@@ -55,10 +58,10 @@ export default function AchievementsOprac() {
 
   // Helper untuk mendapatkan ikon berdasarkan kata kunci di badge
   const getBadgeIcon = (badgeText: string) => {
-    if (badgeText.includes("Internasional") || badgeText.includes("🌍")) return "🌍";
-    if (badgeText.includes("Kampus") || badgeText.includes("🎓")) return "🎓";
-    if (badgeText.includes("Nasional") || badgeText.includes("🏅") || badgeText.includes("🥉") || badgeText.includes("🏆")) return "🏆";
-    return "⭐";
+    if (badgeText.includes("Internasional") || badgeText.includes("🌍")) return FiGlobe;
+    if (badgeText.includes("Kampus") || badgeText.includes("🎓")) return FiBookOpen;
+    if (badgeText.includes("Nasional") || badgeText.includes("🏅") || badgeText.includes("🥉") || badgeText.includes("🏆")) return FiAward;
+    return FiStar;
   };
 
   // Fungsi untuk menggeser carousel ke kiri/kanan berdasarkan lebar container
@@ -71,14 +74,14 @@ export default function AchievementsOprac() {
   };
 
   return (
-    <section className="py-24 px-4 bg-[#F2F2F2]">
+    <section className="py-16 md:py-20 px-4 bg-[#F3E9DE]">
       <div className="mx-auto max-w-6xl">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <span className="text-xs font-bold tracking-[0.2em] text-[#F27405] uppercase">
+        <div className="editorial-section-heading text-center mb-16">
+          <span className="text-xs font-bold tracking-[0.2em] text-[#3D6045] uppercase">
             Bukti Nyata
           </span>
-          <h2 className="mt-4 text-4xl md:text-5xl font-extrabold text-[#0D0D0D] tracking-tight">
+          <h2 className="mt-4 text-3xl md:text-5xl font-bold text-[#0D3039] tracking-tight">
             Bukan Sekadar Rencana, Ini Hasilnya
           </h2>
           <p className="mt-6 text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed font-medium">
@@ -91,19 +94,19 @@ export default function AchievementsOprac() {
           {/* Tombol Navigasi Kiri */}
           <button
             onClick={() => scrollCarousel("left")}
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white shadow-lg border border-gray-100 hidden md:flex items-center justify-center text-[#0D0D0D] hover:bg-[#F27405] hover:text-white transition-all duration-300 focus:outline-none"
+            className="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white shadow-lg border border-gray-100 hidden md:flex items-center justify-center text-[#0D3039] hover:bg-[#3D6045] hover:text-white transition-all duration-300 focus:outline-none"
             aria-label="Geser ke Kiri"
           >
-            ❮
+            <FiChevronLeft aria-hidden="true" className="editorial-icon" />
           </button>
 
           {/* Tombol Navigasi Kanan */}
           <button
             onClick={() => scrollCarousel("right")}
-            className="absolute right-0 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white shadow-lg border border-gray-100 hidden md:flex items-center justify-center text-[#0D0D0D] hover:bg-[#F27405] hover:text-white transition-all duration-300 focus:outline-none"
+            className="absolute right-0 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white shadow-lg border border-gray-100 hidden md:flex items-center justify-center text-[#0D3039] hover:bg-[#3D6045] hover:text-white transition-all duration-300 focus:outline-none"
             aria-label="Geser ke Kanan"
           >
-            ❯
+            <FiChevronRight aria-hidden="true" className="editorial-icon" />
           </button>
 
           {/* Wrapper Grid dengan Scroll Horizontal */}
@@ -115,15 +118,15 @@ export default function AchievementsOprac() {
               msOverflowStyle: "none"
             }}
           >
-            {achievements.map((item, index) => (
+            {achievements.map((item, index) => { const BadgeIcon = getBadgeIcon(item.badge); return (
               <div
                 key={index}
-                className="w-full h-full bg-white p-6 rounded-2xl shadow-md border border-gray-100 snap-start flex flex-col justify-between"
+                className="editorial-info-card w-full h-full bg-white p-6 rounded-2xl shadow-md border border-gray-100 snap-start flex flex-col justify-between"
               >
                 <div>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-[#F27405]">
-                    <span>{getBadgeIcon(item.badge)}</span>
-                    {item.badge}
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#F5E2B8] text-[#3D6045]">
+                    <BadgeIcon aria-hidden="true" className="editorial-icon" />
+                    {item.badge.replace(/[\p{Extended_Pictographic}\uFE0F]/gu, "").trim()}
                   </span>
                   <h3 className="mt-4 font-bold text-gray-900 line-clamp-2 text-base">
                     {item.title}
@@ -134,7 +137,7 @@ export default function AchievementsOprac() {
                   <p className="text-xs text-gray-500 mt-0.5">{item.info}</p>
                 </div>
               </div>
-            ))}
+            ); })}
           </div>
         </div>
 
@@ -144,9 +147,9 @@ export default function AchievementsOprac() {
             href="https://ukmfriset.or.id/prestasi"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center px-8 py-3.5 text-base font-bold text-white bg-[#F27405] rounded-full hover:bg-[#d96604] transition-colors duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-orange-200"
+            className="inline-flex items-center justify-center px-8 py-3.5 text-base font-bold text-white bg-[#3D6045] rounded-full hover:bg-[#294735] transition-colors duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-[#E5AD42]"
           >
-            Lihat Semua Prestasi &rarr;
+            Lihat Semua Prestasi <FiArrowRight aria-hidden="true" className="editorial-icon" />
           </a>
         </div>
       </div>

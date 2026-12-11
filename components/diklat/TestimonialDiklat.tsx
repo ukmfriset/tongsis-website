@@ -1,8 +1,11 @@
 "use client";
 
+import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
+
+
 import { useState, useEffect } from "react";
 // Impor fungsi client bawaan proyek kamu
-import { client } from "../../src/sanity/client"; 
+import { client } from "../../src/sanity/client";
 
 interface TestiItem {
   nama: string;
@@ -49,14 +52,14 @@ export default function TestimonialDiklat() {
   const totalDots = Math.ceil(testimoni.length / 3);
 
   return (
-    <section className="py-24 px-4 bg-[#F2F2F2]">
+    <section className="editorial-testimonials py-16 md:py-20 px-4 bg-[#F3E9DE]">
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <span className="text-xs font-bold tracking-[0.2em] text-[#F27405] uppercase">
+        <div className="editorial-section-heading text-center mb-16">
+          <span className="text-xs font-bold tracking-[0.2em] text-[#3D6045] uppercase">
             Kata Mereka
           </span>
-          <h2 className="mt-4 text-4xl md:text-5xl font-extrabold text-[#0D0D0D] tracking-tight">
+          <h2 className="mt-4 text-3xl md:text-5xl font-bold text-[#0D3039] tracking-tight">
             Cerita Dari Alumni TONGSIS
           </h2>
         </div>
@@ -72,31 +75,31 @@ export default function TestimonialDiklat() {
             const initials = item.nama
               ? item.nama.split(" ").map((w) => w[0]).slice(0, 2).join("")
               : "AN";
-            
+
             const isOrange = index % 2 === 0;
 
             return (
               <div
                 key={`${item.nama}-${offset}`}
-                className={`group relative overflow-hidden bg-white rounded-[2rem] p-8 border border-gray-100 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2
-                  ${isOrange 
-                    ? "hover:border-[#F27405]/30 hover:shadow-[0_20px_50px_-15px_rgba(242,116,5,0.12)]" 
-                    : "hover:border-[#A6691F]/30 hover:shadow-[0_20px_50px_-15px_rgba(166,105,31,0.12)]"
+                className={`editorial-quote-card group relative overflow-hidden bg-white rounded-[2rem] p-8 border border-gray-100 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2
+                  ${isOrange
+                    ? "hover:border-[#3D6045]/30 hover:shadow-[0_20px_50px_-15px_rgba(13,48,57,0.12)]"
+                    : "hover:border-[#0D3039]/30 hover:shadow-[0_20px_50px_-15px_rgba(13,48,57,0.12)]"
                   }`}
               >
-                <div className={`absolute inset-0 opacity-0 group-hover:opacity-[0.015] transition-opacity duration-300 ${isOrange ? "bg-[#F27405]" : "bg-[#A6691F]"}`}></div>
+                <div className={`absolute inset-0 opacity-0 group-hover:opacity-[0.015] transition-opacity duration-300 ${isOrange ? "bg-[#3D6045]" : "bg-[#0D3039]"}`}></div>
 
                 <div className="relative z-10 flex flex-col h-full justify-between">
                   <div>
                     <div className={`w-16 h-16 rounded-2xl border-2 bg-transparent flex items-center justify-center font-black text-xl transition-all duration-300 mx-auto mb-6
-                      ${isOrange 
-                        ? "border-[#F27405]/20 text-[#F27405] group-hover:border-[#F27405]" 
-                        : "border-[#A6691F]/20 text-[#A6691F] group-hover:border-[#A6691F]"
+                      ${isOrange
+                        ? "border-[#3D6045]/20 text-[#3D6045] group-hover:border-[#3D6045]"
+                        : "border-[#0D3039]/20 text-[#0D3039] group-hover:border-[#0D3039]"
                       }`}
                     >
                       {initials}
                     </div>
-                    
+
                     <div className="text-center">
                       <span className="text-5xl text-gray-200 font-serif leading-none block h-5">&quot;</span>
                       <p className="mt-4 text-gray-600 text-sm leading-relaxed italic font-medium min-h-[9rem]">{item.quote}</p>
@@ -104,7 +107,7 @@ export default function TestimonialDiklat() {
                   </div>
 
                   <div className="text-center mt-8 pt-6 border-t border-gray-100">
-                    <p className="font-extrabold text-[#0D0D0D]">{item.nama}</p>
+                    <p className="font-extrabold text-[#0D3039]">{item.nama}</p>
                     <p className="text-xs text-gray-500 mt-1 font-semibold">{item.prodi}</p>
                   </div>
                 </div>
@@ -116,29 +119,29 @@ export default function TestimonialDiklat() {
         {/* Navigasi / Tombol Kontrol (Hanya muncul jika jumlah data lebih dari 3) */}
         {testimoni.length > 3 && (
           <div className="flex items-center justify-center gap-6 mt-16">
-            <button 
-              onClick={prev} 
-              className="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:border-[#F27405] hover:text-[#F27405] hover:bg-[#F27405]/5 transition-all font-bold"
+            <button
+              aria-label="Testimoni sebelumnya" onClick={prev}
+              className="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:border-[#3D6045] hover:text-[#3D6045] hover:bg-[#3D6045]/5 transition-all font-bold"
             >
-              ←
+              <FiArrowLeft aria-hidden="true" className="editorial-icon" />
             </button>
-            
+
             {/* Indikator Titik Paginasi Dinamis */}
             <div className="flex gap-2">
               {Array.from({ length: totalDots }).map((_, i) => (
-                <button 
-                  key={i} 
-                  onClick={() => setActive(i * 3)} 
-                  className={`h-2 rounded-full transition-all duration-300 ${Math.floor(active / 3) === i ? "w-8 bg-[#F27405]" : "w-2 bg-gray-300"}`} 
+                <button
+                  key={i}
+                  onClick={() => setActive(i * 3)}
+                  className={`h-2 rounded-full transition-all duration-300 ${Math.floor(active / 3) === i ? "w-8 bg-[#3D6045]" : "w-2 bg-gray-300"}`}
                 />
               ))}
             </div>
-            
-            <button 
-              onClick={next} 
-              className="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:border-[#F27405] hover:text-[#F27405] hover:bg-[#F27405]/5 transition-all font-bold"
+
+            <button
+              aria-label="Testimoni berikutnya" onClick={next}
+              className="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:border-[#3D6045] hover:text-[#3D6045] hover:bg-[#3D6045]/5 transition-all font-bold"
             >
-              →
+              <FiArrowRight aria-hidden="true" className="editorial-icon" />
             </button>
           </div>
         )}

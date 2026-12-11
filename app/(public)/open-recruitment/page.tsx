@@ -1,3 +1,4 @@
+import { getPublicSettings } from "@/lib/public-settings";
 import HeroOprec from "@/components/open-recruitment/HeroOprec"
 import AboutOprec from "@/components/open-recruitment/AboutOprec"
 import WhyJoinOprec from "@/components/open-recruitment/WhyJoinOprec"
@@ -10,12 +11,13 @@ import AnnouncementOprec from "@/components/open-recruitment/AnnouncementOprec"
 import RequirementsOprec from "@/components/open-recruitment/RequirementsOprec"
 import CTAOprec from "@/components/open-recruitment/CTAOprec"
 
-export default function OpenRecruitmentPage() {
+export default async function OpenRecruitmentPage() {
+  const { tahunPelaksanaan } = await getPublicSettings();
   return (
-    <main className="bg-white">
+    <main className="editorial-program">
       <HeroOprec />
 
-      <section id="tentang">
+      <section>
         <AboutOprec />
       </section>
 
@@ -38,7 +40,7 @@ export default function OpenRecruitmentPage() {
       </section>
 
       <section id="timeline">
-        <TimelineOprec />
+        <TimelineOprec tahunPelaksanaan={tahunPelaksanaan} />
       </section>
 
       <AnnouncementOprec />

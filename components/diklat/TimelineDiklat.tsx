@@ -57,7 +57,7 @@ export default function TimelineDiklat() {
           warna
         }`;
         const data = await client.fetch(query);
-        
+
         if (data && data.length > 0) {
           setSteps(data);
         }
@@ -69,14 +69,14 @@ export default function TimelineDiklat() {
   }, []);
 
   return (
-    <section className="py-24 px-4 bg-[#F2F2F2]">
+    <section className="py-16 md:py-20 px-4 bg-[#F3E9DE]">
       <div className="mx-auto max-w-3xl">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <span className="text-xs font-bold tracking-[0.2em] text-[#F27405] uppercase">
+        <div className="editorial-section-heading text-center mb-16">
+          <span className="text-xs font-bold tracking-[0.2em] text-[#3D6045] uppercase">
             Tahapan
           </span>
-          <h2 className="mt-4 text-4xl md:text-5xl font-extrabold text-[#0D0D0D] tracking-tight">
+          <h2 className="mt-4 text-3xl md:text-5xl font-bold text-[#0D3039] tracking-tight">
             Tiga Tahap Menuju Keanggotaan Resmi
           </h2>
           <p className="mt-6 text-gray-600 max-w-xl mx-auto leading-relaxed font-medium">
@@ -87,30 +87,30 @@ export default function TimelineDiklat() {
         {/* List Vertikal */}
         <div className="space-y-6">
           {steps.map((step) => (
-            <div 
-              key={step.no} 
-              className={`group relative overflow-hidden bg-white p-8 rounded-[2rem] border transition-all duration-300
-                ${step.status === "aktif" 
-                  ? "border-[#F27405]/40 shadow-xl shadow-[#F27405]/5" 
+            <div
+              key={step.no}
+              className={`editorial-info-card group relative overflow-hidden bg-white p-8 rounded-[2rem] border transition-all duration-300
+                ${step.status === "aktif"
+                  ? "border-[#3D6045]/40 shadow-xl shadow-[#3D6045]/5"
                   : "border-gray-100 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.03)] hover:border-gray-200"
                 }`}
             >
               {/* Overlay halus untuk kartu aktif saat di-hover */}
-              <div className={`absolute inset-0 opacity-0 group-hover:opacity-[0.015] transition-opacity duration-300 ${step.warna === "orange" ? "bg-[#F27405]" : "bg-[#A6691F]"}`}></div>
+              <div className={`absolute inset-0 opacity-0 group-hover:opacity-[0.015] transition-opacity duration-300 ${step.warna === "orange" ? "bg-[#3D6045]" : "bg-[#0D3039]"}`}></div>
 
               <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex gap-4 items-start">
                   {/* Nomor Urut (Kotak Minimalis) */}
                   <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 font-black text-lg transition-all duration-300 border-2
-                    ${step.status === "aktif" 
-                      ? "bg-[#F27405] border-[#F27405] text-white shadow-md shadow-[#F27405]/10" 
+                    ${step.status === "aktif"
+                      ? "bg-[#3D6045] border-[#3D6045] text-white shadow-md shadow-[#3D6045]/10"
                       : "bg-transparent border-gray-200 text-gray-400 group-hover:border-gray-300"
                     }`}
                   >
                     {step.no}
                   </div>
                   <div>
-                    <h3 className="font-extrabold text-[#0D0D0D] text-lg">{step.judul}</h3>
+                    <h3 className="font-extrabold text-[#0D3039] text-lg">{step.judul}</h3>
                     <p className="text-gray-500 text-sm mt-1 leading-relaxed font-medium">{step.deskripsi}</p>
                   </div>
                 </div>
@@ -118,22 +118,22 @@ export default function TimelineDiklat() {
                 {/* Badge Tanggal Minimalis (Outline-Only) */}
                 <div className="sm:text-right self-start sm:self-center">
                   <span className={`text-[11px] font-extrabold border bg-transparent px-3 py-1.5 rounded-full uppercase tracking-wider transition-all duration-300 whitespace-nowrap
-                    ${step.warna === "orange" 
-                      ? "border-[#F27405]/30 text-[#F27405]" 
-                      : "border-[#A6691F]/20 text-[#A6691F] group-hover:border-[#A6691F]/40"
+                    ${step.warna === "orange"
+                      ? "border-[#3D6045]/30 text-[#3D6045]"
+                      : "border-[#0D3039]/20 text-[#0D3039] group-hover:border-[#0D3039]/40"
                     }`}
                   >
                     {step.tanggal}
                   </span>
                 </div>
               </div>
-              
+
               {/* Status Indicator Sinyal Berkedip untuk Tahap Aktif */}
               {step.status === "aktif" && (
                 <div className="absolute top-4 right-4 sm:top-6 sm:right-6">
                   <span className="relative flex h-2.5 w-2.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F27405] opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#F27405]"></span>
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#3D6045] opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#3D6045]"></span>
                   </span>
                 </div>
               )}

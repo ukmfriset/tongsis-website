@@ -33,7 +33,7 @@ export default function SponsorDiklat() {
       try {
         const query = `*[_type == "sponsordiklat"]{ nama, logo, linkKerjasama }`;
         const data = await client.fetch(query);
-        
+
         if (data && data.length > 0) {
           setSponsors(data);
         }
@@ -45,15 +45,15 @@ export default function SponsorDiklat() {
   }, []);
 
   return (
-    <section className="py-24 px-4 bg-[#F2F2F2]">
+    <section className="py-16 md:py-20 px-4 bg-[#F3E9DE]">
       <div className="mx-auto max-w-5xl">
 
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <span className="text-xs font-bold tracking-[0.2em] text-[#F27405] uppercase">
+        <div className="editorial-section-heading text-center mb-16">
+          <span className="text-xs font-bold tracking-[0.2em] text-[#3D6045] uppercase">
             Didukung Oleh
           </span>
-          <h2 className="mt-4 text-4xl md:text-5xl font-extrabold text-[#0D0D0D] tracking-tight">
+          <h2 className="mt-4 text-3xl md:text-5xl font-bold text-[#0D3039] tracking-tight">
             Mitra TONGSIS
           </h2>
           <p className="mt-6 text-gray-600 max-w-xl mx-auto text-lg leading-relaxed font-medium">
@@ -74,14 +74,14 @@ export default function SponsorDiklat() {
                 href={item.linkKerjasama || undefined}
                 target={item.linkKerjasama ? "_blank" : undefined}
                 rel={item.linkKerjasama ? "noopener noreferrer" : undefined}
-                className={`group relative overflow-hidden bg-white rounded-[2rem] border-2 border-dashed border-gray-200 p-6 flex items-center justify-center min-h-[7rem] transition-all duration-300 hover:-translate-y-1 cursor-pointer
-                  ${isOrange 
-                    ? "hover:border-[#F27405]/40 hover:shadow-[0_15px_35px_-10px_rgba(242,116,5,0.08)]" 
-                    : "hover:border-[#A6691F]/40 hover:shadow-[0_15px_35px_-10px_rgba(166,105,31,0.08)]"
+                className={`editorial-sponsor-card group relative overflow-hidden bg-white rounded-[2rem] border-2 border-dashed border-gray-200 p-6 flex items-center justify-center min-h-[7rem] transition-all duration-300 hover:-translate-y-1 cursor-pointer
+                  ${isOrange
+                    ? "hover:border-[#3D6045]/40 hover:shadow-[0_15px_35px_-10px_rgba(13,48,57,0.08)]"
+                    : "hover:border-[#0D3039]/40 hover:shadow-[0_15px_35px_-10px_rgba(13,48,57,0.08)]"
                   }`}
               >
                 {/* Overlay Transparan saat Hover */}
-                <div className={`absolute inset-0 opacity-0 group-hover:opacity-[0.015] transition-opacity duration-300 ${isOrange ? "bg-[#F27405]" : "bg-[#A6691F]"}`}></div>
+                <div className={`absolute inset-0 opacity-0 group-hover:opacity-[0.015] transition-opacity duration-300 ${isOrange ? "bg-[#3D6045]" : "bg-[#0D3039]"}`}></div>
 
                 {/* LOGIKA MERENDER LOGO ATAU TEKS */}
                 {item.logo ? (
@@ -94,7 +94,7 @@ export default function SponsorDiklat() {
                   />
                 ) : (
                   <p className={`text-xs font-extrabold uppercase tracking-widest text-gray-300 transition-colors duration-300 relative z-10 text-center
-                    ${isOrange ? "group-hover:text-[#F27405]" : "group-hover:text-[#A6691F]"}`}
+                    ${isOrange ? "group-hover:text-[#3D6045]" : "group-hover:text-[#0D3039]"}`}
                   >
                     Logo {item.nama}
                   </p>
@@ -108,9 +108,9 @@ export default function SponsorDiklat() {
         <div className="mt-16 text-center">
           <p className="text-sm text-gray-500 font-medium">
             Tertarik menjadi mitra TONGSIS?{" "}
-            <a 
-              href="#" 
-              className="ml-1 font-extrabold text-[#F27405] hover:text-[#A6691F] underline transition-colors"
+            <a
+              href="#"
+              className="ml-1 font-extrabold text-[#3D6045] hover:text-[#0D3039] underline transition-colors"
             >
               Hubungi panitia untuk informasi kerja sama.
             </a>

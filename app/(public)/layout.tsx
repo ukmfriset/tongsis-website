@@ -16,13 +16,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
   const settings = await getPublicSettings();
-  const families = [...new Set([settings.fontBody, settings.fontHeading])]
-    .map((name) => `family=${encodeURIComponent(name)}:wght@400;500;600;700`).join("&");
+  const families = "family=Noto+Sans:wght@400;500;600;700;800;900";
   const style = {
-    "--accent-from": settings.accentFrom,
-    "--accent-to": settings.accentTo,
-    "--public-font-body": `'${settings.fontBody}', sans-serif`,
-    "--public-font-heading": `'${settings.fontHeading}', sans-serif`,
+    "--accent-from": "#E5AD42",
+    "--accent-to": "#3D6045",
+    "--public-font-body": "'Noto Sans', sans-serif",
+    "--public-font-heading": "'Noto Sans', sans-serif",
   } as CSSProperties;
   return (
     <div className="public-shell flex flex-col flex-grow" style={style}>

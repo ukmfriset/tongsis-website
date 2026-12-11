@@ -1,3 +1,4 @@
+import { EditorialIntro, EditorialEnd } from "@/components/home/EditorialHome";
 import HeroHome from "@/components/home/HeroHome"
 import ChoiceCardsHome from "@/components/home/ChoiceCardsHome"
 
@@ -8,9 +9,11 @@ export default async function Home() {
   return (
     <main className="bg-white">
       <HeroHome tahunPelaksanaan={tahunPelaksanaan} />
+      <EditorialIntro />
       <section id="pilih">
-        <ChoiceCardsHome />
+        <ChoiceCardsHome tahunPelaksanaan={tahunPelaksanaan} />
       </section>
+    <EditorialEnd />
     </main>
   )
 }

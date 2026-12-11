@@ -12,7 +12,7 @@ import CTADiklat from "@/components/diklat/CTADiklat"
 
 export default function DiklatPage() {
   return (
-    <main className="bg-white">
+    <main className="editorial-program">
       <HeroDiklat />
 
       <section id="tentang">

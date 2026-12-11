@@ -1,5 +1,8 @@
 "use client";
 
+import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
+
+
 import { useState, useEffect } from "react";
 import { client } from "../../src/sanity/client"; // Jalur relatif akurat andalanmu
 
@@ -49,11 +52,11 @@ export default function TestimonialOprec() {
   const dotCount = Math.ceil(testimoni.length / 3);
 
   return (
-    <section className="py-24 px-4 bg-[#F2F2F2]">
+    <section className="editorial-testimonials py-16 md:py-20 px-4 bg-[#F3E9DE]">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <span className="text-xs font-bold tracking-[0.2em] text-[#F27405] uppercase">Kata Mereka</span>
-          <h2 className="mt-4 text-4xl md:text-5xl font-extrabold text-[#0D0D0D] tracking-tight">Cerita Dari Mereka Yang Pernah Menjalani</h2>
+        <div className="editorial-section-heading text-center mb-16">
+          <span className="text-xs font-bold tracking-[0.2em] text-[#3D6045] uppercase">Kata Mereka</span>
+          <h2 className="mt-4 text-3xl md:text-5xl font-bold text-[#0D3039] tracking-tight">Cerita Dari Mereka Yang Pernah Menjalani</h2>
           <p className="mt-6 text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed font-medium">
             Every single person has a different story. Tapi satu hal yang pasti: mereka tumbuh, belajar, dan berproses penuh arti selama di UKM-F Riset.
           </p>
@@ -66,19 +69,19 @@ export default function TestimonialOprec() {
             if (!item) return null;
 
             const initials = item.nama.split(" ").map((w) => w[0]).slice(0, 2).join("");
-            
+
             const isOrange = index % 2 === 0;
-            const accentColor = isOrange ? "#F27405" : "#A6691F";
-            const borderColor = isOrange ? "hover:border-[#F27405]/30" : "hover:border-[#A6691F]/30";
-            const hoverShadow = isOrange ? "hover:shadow-[0_20px_50px_-15px_rgba(242,116,5,0.12)]" : "hover:shadow-[0_20px_50px_-15px_rgba(166,105,31,0.12)]";
-            const iconBorder = isOrange ? "border-[#F27405]/20 group-hover:border-[#F27405] text-[#F27405]" : "border-[#A6691F]/20 group-hover:border-[#A6691F] text-[#A6691F]";
+            const accentColor = isOrange ? "#3D6045" : "#0D3039";
+            const borderColor = isOrange ? "hover:border-[#3D6045]/30" : "hover:border-[#0D3039]/30";
+            const hoverShadow = isOrange ? "hover:shadow-[0_20px_50px_-15px_rgba(13,48,57,0.12)]" : "hover:shadow-[0_20px_50px_-15px_rgba(13,48,57,0.12)]";
+            const iconBorder = isOrange ? "border-[#3D6045]/20 group-hover:border-[#3D6045] text-[#3D6045]" : "border-[#0D3039]/20 group-hover:border-[#0D3039] text-[#0D3039]";
 
             return (
               <div
                 key={`${item.nama}-${offset}`}
-                className={`group relative overflow-hidden bg-white rounded-[2rem] p-8 border border-gray-100 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 ${borderColor} ${hoverShadow}`}
+                className={`editorial-quote-card group relative overflow-hidden bg-white rounded-[2rem] p-8 border border-gray-100 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 ${borderColor} ${hoverShadow}`}
               >
-                <div 
+                <div
                   className="absolute inset-0 opacity-0 group-hover:opacity-[0.015] transition-opacity duration-300"
                   style={{ backgroundColor: accentColor }}
                 ></div>
@@ -89,11 +92,11 @@ export default function TestimonialOprec() {
                     <div className={`w-16 h-16 rounded-2xl border-2 bg-transparent flex items-center justify-center font-black text-xl transition-all duration-300 mx-auto mb-6 ${iconBorder}`}>
                       {initials}
                     </div>
-                    
+
                     {/* Isi Testimoni */}
                     <div className="text-center">
                       <span className="text-5xl text-gray-200 font-serif leading-none block h-5">&quot;</span>
-                      <p className="mt-4 text-gray-600 text-sm leading-relaxed italic min-h-[11rem] md:min-h-[13rem]">
+                      <p className="mt-4 text-gray-600 text-sm leading-relaxed italic ">
                         {item.quote}
                       </p>
                     </div>
@@ -101,7 +104,7 @@ export default function TestimonialOprec() {
 
                   {/* Profil Tokoh */}
                   <div className="text-center mt-8 pt-6 border-t border-gray-100">
-                    <p className="font-extrabold text-[#0D0D0D]">{item.nama}</p>
+                    <p className="font-extrabold text-[#0D3039]">{item.nama}</p>
                     <p className="text-xs text-gray-500 mt-1 font-medium">{item.prodi}</p>
                   </div>
                 </div>
@@ -112,17 +115,17 @@ export default function TestimonialOprec() {
 
         {/* Navigation Slider */}
         <div className="flex items-center justify-center gap-6 mt-16">
-          <button onClick={prev} className="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:border-[#F27405] hover:text-[#F27405] transition-all">←</button>
+          <button aria-label="Testimoni sebelumnya" onClick={prev} className="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:border-[#3D6045] hover:text-[#3D6045] transition-all"><FiArrowLeft aria-hidden="true" className="editorial-icon" /></button>
           <div className="flex gap-2">
             {Array.from({ length: dotCount }).map((_, i) => (
-              <button 
-                key={i} 
-                onClick={() => setActive(i * 3)} 
-                className={`h-2 rounded-full transition-all duration-300 ${Math.floor(active / 3) === i ? "w-8 bg-[#F27405]" : "w-2 bg-gray-300"}`} 
+              <button
+                key={i}
+                onClick={() => setActive(i * 3)}
+                className={`h-2 rounded-full transition-all duration-300 ${Math.floor(active / 3) === i ? "w-8 bg-[#3D6045]" : "w-2 bg-gray-300"}`}
               />
             ))}
           </div>
-          <button onClick={next} className="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:border-[#F27405] hover:text-[#F27405] transition-all">→</button>
+          <button aria-label="Testimoni berikutnya" onClick={next} className="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:border-[#3D6045] hover:text-[#3D6045] transition-all"><FiArrowRight aria-hidden="true" className="editorial-icon" /></button>
         </div>
       </div>
     </section>
