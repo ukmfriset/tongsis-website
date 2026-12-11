@@ -1,21 +1,17 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/seo.mjs";
 import Navbar from "@/components/Navbar";
+import { getRisetContent } from "@/lib/riset-content";
 import Footer from "@/components/Footer";
 import { getPublicSettings } from "@/lib/public-settings";
 
 export const revalidate = 60;
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { tahunPelaksanaan } = await getPublicSettings();
-  return {
-    title: `TONGSIS ${tahunPelaksanaan} - UKM-F RISET FISIB UTM`,
-    description: `Training of Good Skill of People to Imagination and Smarter ${tahunPelaksanaan} - Ruang belajar riset, berdiskusi, dan berkarya bersama UKM-F RISET FISIB UTM.`,
-  };
-}
+export const metadata: Metadata = { metadataBase: new URL(SITE_URL) };
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
-  const settings = await getPublicSettings();
+  const [settings, shared] = await Promise.all([getPublicSettings(), getRisetContent()]);
   const families = "family=Noto+Sans:wght@400;500;600;700;800;900";
   const style = {
     "--accent-from": "#E5AD42",
@@ -28,7 +24,7 @@ export default async function PublicLayout({ children }: { children: React.React
       <style>{`@import url("https://fonts.googleapis.com/css2?${families}&display=swap");`}</style>
       <Navbar sanityData={settings} />
       <div className="flex-grow">{children}</div>
-      <Footer tahunPelaksanaan={settings.tahunPelaksanaan} />
+      <Footer tahunPelaksanaan={settings.tahunPelaksanaan} organization={shared?.organization ?? null} />
     </div>
   );
 }

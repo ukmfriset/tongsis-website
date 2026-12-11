@@ -3,58 +3,11 @@
 import { FiArrowRight, FiAward, FiBookOpen, FiChevronLeft, FiChevronRight, FiGlobe, FiStar } from "react-icons/fi";
 
 
-import { useState, useEffect, useRef } from "react";
-import { client } from "../../src/sanity/client"; // Jalur relatif akurat andalanmu
+import { useRef } from "react";
+import type { SharedAchievement } from "@/lib/riset-shared.mjs";
 
-// Interface tipe data untuk TypeScript yang disesuaikan
-interface AchievementItem {
-  name: string;
-  info: string;
-  title: string;
-  badge: string;
-}
-
-// Data default bawaan baru sesuai permintaan Anda (Sistem Fallback)
-const defaultAchievements: AchievementItem[] = [
-  { badge: "🌍 Internasional", title: "Google Student Ambassador 2026", name: "Lia Nur Khasanah", info: "UKM-F Riset FISIB UTM" },
-  { badge: "🏅 Nasional", title: "Juara Harapan 1 Festival KOMPAS 2025", name: "Lia Nur Khasanah", info: "UKM-F Riset FISIB UTM" },
-  { badge: "🥉 Nasional", title: "Bronze Medal at NESCO 2 Malang 2026", name: "Isni Hosiyah Robbi", info: "UKM-F Riset FISIB UTM" },
-  { badge: "🥉 Nasional", title: "Bronze Medal at IGNITE FUTURE FEST National Essay 2026", name: "Sofiatun Kholifah", info: "UKM-F Riset FISIB UTM" },
-  { badge: "🎓 Kampus", title: "Juara 2 Mawapres Kategori Pratama FISIB", name: "Lucky Tri Kusuma", info: "UKM-F Riset FISIB UTM" },
-  { badge: "🎓 Kampus", title: "Juara 3 Mawapres Kategori Utama FISIB", name: "Rangga Prashagi", info: "UKM-F Riset FISIB UTM" },
-  { badge: "🎓 Kampus", title: "Juara Harapan 1 Mawapres Kategori Utama FISIB", name: "Muhammad", info: "UKM-F Riset FISIB UTM" },
-  { badge: "🌍 Internasional", title: "Juara 1 Lomba Poster Tingkat Internasional (Gold Medal) - Olimpiade Bimbingan dan Konseling XII 2026", name: "Fitri Sugi Ayuni", info: "UKM-F Riset FISIB UTM" },
-  { badge: "🌍 Internasional", title: "Juara 2 Lomba Essai Tingkat Internasional (Silver Medal) - Olimpiade Bimbingan dan Konseling XII 2026", name: "Fitri Sugi Ayuni", info: "UKM-F Riset FISIB UTM" },
-  { badge: "🎓 Kampus", title: "Best Personality - Duta Kampus Putra Potre UTM 2026", name: "Thoyyibatul Insani", info: "UKM-F Riset FISIB UTM" },
-  { badge: "🏆 Nasional", title: "1st Kejuaraan Nasional Cheerleading Team Premier All Star Jawa Timur", name: "Ibra Kusuma Dandi", info: "UKM-F Riset FISIB UTM" },
-  { badge: "🏆 Nasional", title: "Lolos Pendanaan Simbelmawa 2026", name: "Margaretha Diah A.T & Rangga Prashagi", info: "UKM-F Riset FISIB UTM" }
-];
-
-export default function AchievementsOprac() {
-  const [achievements, setAchievements] = useState<AchievementItem[]>(defaultAchievements);
+export default function AchievementsOprac({ achievements }: { achievements: SharedAchievement[] | null }) {
   const scrollRef = useRef<HTMLDivElement>(null);
-
-  // Ambil data prestasi dari Sanity
-  useEffect(() => {
-    async function fetchAchievements() {
-      try {
-        const query = `*[_type == "achievement"] | order(_createdAt desc) {
-          name,
-          info,
-          title,
-          badge
-        }`;
-        const data = await client.fetch(query);
-
-        if (data && data.length > 0) {
-          setAchievements(data);
-        }
-      } catch (error) {
-        console.error("Gagal mengambil data prestasi dari Sanity:", error);
-      }
-    }
-    fetchAchievements();
-  }, []);
 
   // Helper untuk mendapatkan ikon berdasarkan kata kunci di badge
   const getBadgeIcon = (badgeText: string) => {
@@ -89,8 +42,9 @@ export default function AchievementsOprac() {
           </p>
         </div>
 
+        {!achievements?.length ? <p className="text-center text-[#3D6045]">{achievements === null ? "Data prestasi sedang tidak tersedia. Silakan lihat website utama RISET." : "Belum ada prestasi yang dipublikasikan."}</p> : null}
         {/* Carousel Container */}
-        <div className="relative px-2 md:px-10">
+        <div className="relative px-2 md:px-10" hidden={!achievements?.length}>
           {/* Tombol Navigasi Kiri */}
           <button
             onClick={() => scrollCarousel("left")}
@@ -118,7 +72,7 @@ export default function AchievementsOprac() {
               msOverflowStyle: "none"
             }}
           >
-            {achievements.map((item, index) => { const BadgeIcon = getBadgeIcon(item.badge); return (
+            {(achievements ?? []).map((item, index) => { const BadgeIcon = getBadgeIcon(item.category || item.badge); return (
               <div
                 key={index}
                 className="editorial-info-card w-full h-full bg-white p-6 rounded-2xl shadow-md border border-gray-100 snap-start flex flex-col justify-between"
@@ -126,9 +80,9 @@ export default function AchievementsOprac() {
                 <div>
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#F5E2B8] text-[#3D6045]">
                     <BadgeIcon aria-hidden="true" className="editorial-icon" />
-                    {item.badge.replace(/[\p{Extended_Pictographic}\uFE0F]/gu, "").trim()}
+                    {item.badge || item.category}
                   </span>
-                  <h3 className="mt-4 font-bold text-gray-900 line-clamp-2 text-base">
+                  <h3 className="mt-4 font-bold text-gray-900 text-base">
                     {item.title}
                   </h3>
                 </div>

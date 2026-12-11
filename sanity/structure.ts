@@ -31,9 +31,6 @@ export const structure: StructureResolver = (S) =>
           S.list()
             .title('Kelola Komponen Oprec')
             .items([
-              S.documentTypeListItem('achievement')
-                .title('🏆 Daftar Prestasi Oprec'),
-
               S.documentTypeListItem('testimonial')
                 .title('💬 Daftar Testimoni Oprec'),
 

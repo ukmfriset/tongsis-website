@@ -1,4 +1,5 @@
 
+import type { SharedOrganization } from "@/lib/riset-shared.mjs";
 import Image from "next/image";
 import {
   FaInstagram,
@@ -10,15 +11,15 @@ import {
 import { FaXTwitter } from "react-icons/fa6";
 
 const socialLinks = [
-  { label: "Instagram", icon: FaInstagram, href: "https://www.instagram.com/ukmfriset" },
-  { label: "X", icon: FaXTwitter, href: "https://www.x.com/ukmfriset" },
-  { label: "TikTok", icon: FaTiktok, href: "https://www.tiktok.com/@ukmfriset" },
-  { label: "YouTube", icon: FaYoutube, href: "https://www.youtube.com/@ukmfriset" },
-  { label: "Facebook", icon: FaFacebook, href: "https://www.facebook.com/ukmfriset" },
-  { label: "LinkedIn", icon: FaLinkedin, href: "https://www.linkedin.com/company/ukmfriset" },
-];
+  { label: "Instagram", icon: FaInstagram, key: "instagram" },
+  { label: "X", icon: FaXTwitter, key: "x" },
+  { label: "TikTok", icon: FaTiktok, key: "tiktok" },
+  { label: "YouTube", icon: FaYoutube, key: "youtube" },
+  { label: "Facebook", icon: FaFacebook, key: "facebook" },
+  { label: "LinkedIn", icon: FaLinkedin, key: "linkedin" },
+] as const;
 
-export default function Footer({ tahunPelaksanaan }: { tahunPelaksanaan: string }) {
+export default function Footer({ tahunPelaksanaan, organization }: { tahunPelaksanaan: string; organization: SharedOrganization | null }) {
   return (
     <footer className="relative border-t border-white/20 bg-[#0D3039] px-6 pt-12 pb-8 overflow-hidden">
       
@@ -45,7 +46,7 @@ export default function Footer({ tahunPelaksanaan }: { tahunPelaksanaan: string 
             <h3 className="text-xl font-extrabold text-white">TONGSIS {tahunPelaksanaan}</h3>
             <p className="mt-4 text-sm leading-relaxed text-[#E5DAD1] max-w-xs font-medium">
               Training of Good Skill of People to Imagination and Smarter — 
-              UKM-F RISET FISIB UTM.
+              {organization?.name || "UKM-F RISET FISIB UTM"}.
             </p>
           </div>
 
@@ -53,9 +54,10 @@ export default function Footer({ tahunPelaksanaan }: { tahunPelaksanaan: string 
           <div>
             <h3 className="font-extrabold text-white mb-4 text-sm uppercase tracking-wider">Info & Kontak</h3>
             <div className="space-y-3 text-sm text-[#F3E9DE] font-medium">
-              <p>Whatsapp: <span className="text-[#E5AD42]">+62 851-6115-3723</span></p>
-              <p>Email: <span className="text-[#E5AD42]">halo@ukmfriset.or.id</span></p>
-              <p className="pt-2 italic text-[#E5DAD1] font-normal">Fakultas Ilmu Sosial dan Ilmu Budaya<br/>Universitas Trunojoyo Madura<br/>Jl. Raya Telang PO BOX 2 Kamal, Bangkalan</p>
+              {organization?.whatsapp && <p>WhatsApp: <a className="text-[#E5AD42]" href={`https://wa.me/${organization.whatsapp}`}>+{organization.whatsapp}</a></p>}
+              {organization?.email && <p>Email: <a className="text-[#E5AD42]" href={`mailto:${organization.email}`}>{organization.email}</a></p>}
+              {organization?.address && <p className="pt-2 italic text-[#E5DAD1] font-normal whitespace-pre-line">{organization.address}</p>}
+              <a href="https://ukmfriset.or.id/kontak" className="text-[#E5AD42] underline">Kontak resmi RISET</a>
             </div>
           </div>
 
@@ -63,9 +65,12 @@ export default function Footer({ tahunPelaksanaan }: { tahunPelaksanaan: string 
           <div>
             <h3 className="font-extrabold text-white mb-4 text-sm uppercase tracking-wider">Ikuti Kami</h3>
             <div className="flex flex-wrap gap-3">
-              {socialLinks.map(({ icon: Icon, href, label }, i) => (
+              {socialLinks.map(({ icon: Icon, key, label }) => {
+                const href = organization?.profiles[key];
+                if (!href) return null;
+                return (
                 <a
-                  key={i}
+                  key={key}
                   href={href}
                   aria-label={label}
                   target="_blank"
@@ -74,7 +79,7 @@ export default function Footer({ tahunPelaksanaan }: { tahunPelaksanaan: string 
                 >
                   <Icon aria-hidden="true" />
                 </a>
-              ))}
+              ); })}
             </div>
           </div>
         </div>
